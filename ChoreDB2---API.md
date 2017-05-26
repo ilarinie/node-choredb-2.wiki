@@ -110,3 +110,14 @@ ChoreDB API can send notifications to a specified Telegram channel. To enable th
 ### DELETE /:id
 Deletes the chore and any associated tasks (requires admin)
 
+## /users
+### GET /
+Returns a list of the requesters communes users. User objects also include users tasks and purchases
+
+### GET /profile
+Returns the current users' complete info
+
+### PUT /
+#### Params
+- name: string (optional)
+Updates the users display name
