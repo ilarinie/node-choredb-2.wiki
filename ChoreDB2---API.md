@@ -1,4 +1,4 @@
-#ChoreDB2 - API
+# ChoreDB2 - API
 
 ChoreDB2 - API is for commune management applications. It can keep track of usual chores, budget and purchases of a commune and optionally send notifications to a specified telegram channel.
 
