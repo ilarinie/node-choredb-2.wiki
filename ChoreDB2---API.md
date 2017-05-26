@@ -1,0 +1,43 @@
+#ChoreDB2 - API
+
+ChoreDB2 - API is for commune management applications. It can keep track of usual chores, budget and purchases of a commune and optionally send notifications to a specified telegram channel.
+
+## Installation
+
+git clone git@github.com:ilarinie/node-choredb-2.git
+cd node-choredb-2
+yarn
+
+If you want to run your own ChoreDB API, just run as you would any NodeJS back end. I'd suggest for example nginx and passenger. Just point passenger root to the /public directory and set the startup file as src/server/server.js
+
+ChoreDB API was built using PostgreSQL database, but others (may) be used by editing knexfile.js. The default database names are choredb for development and choredb-test for testing. Production database url is set by the DATABASE_URL environment variable. Once you have the database set up, you need to run db migrations by running "knex migrate:latest" in the project root.
+
+Environment variables:
+
+DATABASE_URL: the URL of the production database.
+CHOREDB_SECRET_KEY: key used to sign JWT tokens.
+CHOREDB_TELEGRAM_BOT_TOKEN: If you want to enable Telegram functionality, you should create a telegram bot, and get that bots token.
+
+## Authentication
+
+ChoreDB API uses JWT authentication. After a successful login the server responds with a token that is required for every subsequent request. The token needs to be in the 'Authorization' header and the value should be "JWT "+token. Please not the white space between JWT and the token itself.
+
+## Basic usage
+
+1. Every new user needs to first register a user account.
+2. After registering and logging in, the user can either ask an existing commune admin to add them to a commune or create a new commune.
+3. The user that created the commune is automatically an admin. Admins can add and remove chores and users.
+4. Normal users can complete chores and add purchases.
+
+## Telegram
+
+ChoreDB API can send notifications to a specified Telegram channel. To enable this, you need the following:
+
+1. A telegram bot and a corresponding bot token
+2. Set the environment variable CHOREDB_TELEGRAM_BOT_TOKEN
+3. Communes need to have the column 'telegram_channel_id' set
+4. Communes need to invite your bot to the channel
+
+## Endpoints
+
+
