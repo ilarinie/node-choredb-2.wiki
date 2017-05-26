@@ -76,5 +76,37 @@ ChoreDB API can send notifications to a specified Telegram channel. To enable th
 - telegram_channel_id: string (optional)
 ### POST /add_user
 #### Params
-- username: string (username to add to the commune)
+- username: string (username to add to the commune, requires admin)
+
+## /purchases
+### GET /
+#### Response
+- purchases: array ( array of the users' communes purchases)
+
+### POST /
+#### Params
+- description: string
+- amount: number (0 - 99999)
+
+### DELETE /:id
+(Only valid if from the purchases creator)
+(Creates a new purchase that cancels the "deleted" one by multiplying the amount by -1, description has the original purchases description and creation time)
+
+## /chores
+### GET /
+#### Response
+- chores: array (array of the users' communes chores)
+
+### POST /
+#### Params
+- name: string
+- priority: number (e.g. how often the chore should be done (0-99999)
+- points: number (Points awarded for the user for completing the chore. Not used currently)
+(requires admin)
+
+### POST /:id/do
+(Adds a completion (task) to the chore)
+
+### DELETE /:id
+Deletes the chore and any associated tasks (requires admin)
 
