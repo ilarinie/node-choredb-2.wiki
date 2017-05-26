@@ -5,7 +5,9 @@ ChoreDB2 - API is for commune management applications. It can keep track of usua
 ## Installation
 
 git clone git@github.com:ilarinie/node-choredb-2.git
+
 cd node-choredb-2
+
 yarn
 
 If you want to run your own ChoreDB API, just run as you would any NodeJS back end. I'd suggest for example nginx and passenger. Just point passenger root to the /public directory and set the startup file as src/server/server.js
@@ -38,6 +40,18 @@ ChoreDB API can send notifications to a specified Telegram channel. To enable th
 3. Communes need to have the column 'telegram_channel_id' set
 4. Communes need to invite your bot to the channel
 
-## Endpoints
+# Endpoints
 
+## Request and responses
+- All params refer to the JSON body of the request. Only JSON request are accepted and responses are always JSON.
+- All request, except login and register require an 'Authorization' header with a JWT token.
+- Response format is { message: <response message from the server (string)> contents: <Object or array of objects requested> }
+- Error format is { message: <the error message> }
+- Exception to this is login which responses with { token: <JWT token }
 
+## /auth
+
+### /register
+#### Params
+- username: string
+- password: string
