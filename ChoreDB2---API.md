@@ -51,7 +51,30 @@ ChoreDB API can send notifications to a specified Telegram channel. To enable th
 
 ## /auth
 
-### /register
+### POST /register
 #### Params
 - username: string
 - password: string
+
+### POST /login
+#### Params
+- username: string
+- password: string
+
+### GET /validate_token
+
+## /communes
+### GET /
+#### Response
+- commune: object
+### POST /
+#### Params
+- name: string (commune name)
+### PUT /
+#### Params
+- name: string (commune name, optional)
+- telegram_channel_id: string (optional)
+### POST /add_user
+#### Params
+- username: string (username to add to the commune)
+
